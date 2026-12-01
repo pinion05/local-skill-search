@@ -202,8 +202,9 @@ for s in (d.get("data") or d):
     [ -n "$f" ] || { echo "스킬을 찾지 못함: $1" >&2; exit 1; }
     src="$(awk '/^source:/{print $2; exit}' "$f")"
     if [ -z "$src" ]; then
-      d="$(dirname "$f")"; src="$(git -C "$d" remote get-url origin 2>/dev/null | sed -E 's#(git@github.com:|https://github.com/)##; s#\.git$##')"
-      [ -n "$src" ] && src="https://github.com/$src"
+      d="$(dirname "$f")"
+      src="$(git -C "$d" remote get-url origin 2>/dev/null | sed -E 's#(git@github.com:|https://github.com/)##; s#\.git$##' || true)"
+      [ -z "$src" ] || src="https://github.com/$src"
     fi
     case "$src" in https://github.com/*) ;; *) echo "저장소를 특정할 수 없음(source/frontmatter 또는 git remote): $src" >&2; exit 1;; esac
     repo="${src#https://github.com/}"; repo="${repo%/}"
