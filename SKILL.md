@@ -29,6 +29,7 @@ bash <skill-dir>/scripts/skill-search.sh <모드> [인자]
 | `cat` | 이름 | 해당 스킬의 SKILL.md 전문 출력 |
 | `oc` | 없음 | OpenCode 가 **실제로 로드한** 스킬 + "활성인데 미로드" 후보 |
 | `oc-add` | 이름 | OpenCode 노출용 `skill.use` allow 항목과 적용 절차 출력 (설정 자동 수정 안 함) |
+| `issue` | 이름, 제목, [본문] | 그 스킬의 `source` 저장소에 `gh issue create` — 자기 개선은 이슈로, 직접 푸시 금지 |
 | `roots` | 없음 | 검색 대상 루트 디렉터리 목록 |
 
 검색 대상 루트: `~/.pi/agent/skills`(단일 도서관 `~/.agents/skills` — pi는 `~/.pi/agent/skills` 루트 심링크로 접근, DSH는 user-agents 루트 네이티브 스캔)
@@ -80,5 +81,7 @@ bash <skill-dir>/scripts/skill-search.sh oc-add <이름>      # 적용 절차 �
 
 ## 스킬 관리원칙
 - 이 스킬은 https://github.com/pinion05/local-skill-search 가 업스트림이며, 최신버전을 확인해야합니다.
-- 이 스킬은 스스로 성장하는 스킬로, 문제나 개선점을 찾으면 바로 수정 후 깃헙에 푸시합니다.
+- **자기 개선 = 그 자리에서 gh 이슈.** 어떤 스킬을 쓰다가 불편·잘못된 정보·최적화 포인트를 찾으면 **직접 수정·푸시하지 않고 바로 이슈로 올린다** —
+  `bash <skill-dir>/scripts/skill-search.sh issue <스킬이름> "제목" [본문파일|-]` (스킬 frontmatter 의 `source` 저장소로 `gh issue create`).
+  제목은 `[스킬] …`, 본문은 상황·기대·실측·제안 4줄. 이 규칙은 모든 스킬에 전역으로 적용된다.
 - 텍스트 다이어트 철학 불필요하게 skill.md 의 텍스트가 늘어나는업데이트를 경계합니다.

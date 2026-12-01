@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # local-skill-search — 로컬(비활성 포함) 스킬 키워드 검색 + OpenCode 노출 진단
-# 모드: list | search <kw>... | grep <regex> | path <name> | cat <name> | oc | oc-add <name> | roots
+# 모드: list | search <kw>... | grep <regex> | path <name> | cat <name> | oc | oc-add <name> | issue <name> <제목> [본문] | roots
 # https://github.com/pinion05/local-skill-search
 set -euo pipefail
 
@@ -193,8 +193,34 @@ for s in (d.get("data") or d):
     echo "3) 검증·리로드·확인 (JSON 검증 → 리로드는 MCP 를 수 초간 재접속):"
     echo "   python3 -c 'import json; json.load(open(\"$cfg\"))' && opencode reload && opencode api skill.list"
     ;;
+  issue)
+    # 자기 개선은 이슈로: 스킬 frontmatter 의 source 저장소에 gh issue create (직접 수정·푸시 금지)
+    [ $# -ge 2 ] || { echo "usage: skill-search.sh issue <스킬이름> \"제목\" [본문파일|-]" >&2; exit 1; }
+    q="${1,,}"; title="$2"; bodyfile="${3:-}"
+    f="$(collect_tsv | awk -F'\t' -v q="$q" 'tolower($2) == q { print $3; exit }')"
+    [ -n "$f" ] || f="$(collect_tsv | awk -F'\t' -v q="$q" 'tolower($2) ~ q { print $3; exit }')"
+    [ -n "$f" ] || { echo "스킬을 찾지 못함: $1" >&2; exit 1; }
+    src="$(awk '/^source:/{print $2; exit}' "$f")"
+    if [ -z "$src" ]; then
+      d="$(dirname "$f")"; src="$(git -C "$d" remote get-url origin 2>/dev/null | sed -E 's#(git@github.com:|https://github.com/)##; s#\.git$##')"
+      [ -n "$src" ] && src="https://github.com/$src"
+    fi
+    case "$src" in https://github.com/*) ;; *) echo "저장소를 특정할 수 없음(source/frontmatter 또는 git remote): $src" >&2; exit 1;; esac
+    repo="${src#https://github.com/}"; repo="${repo%/}"
+    if [ -n "$bodyfile" ]; then
+      [ "$bodyfile" = "-" ] && body="$(cat)" || body="$(cat "$bodyfile")"
+    else
+      body="## 상황
+## 기대
+## 실측
+## 제안"
+    fi
+    case "$title" in "[스킬]"*) ;; *) title="[스킬] $title";; esac
+    command -v gh >/dev/null || { echo "gh CLI 가 없습니다" >&2; exit 1; }
+    gh issue create -R "$repo" --title "$title" --body "$body"
+    ;;
   help|*)
     sed -n '2,3p' "$0"
-    echo "usage: skill-search.sh list | search <kw>... | grep <regex> | grepall <regex> | path <name> | cat <name> | oc | oc-add <name> | roots"
+    echo "usage: skill-search.sh list | search <kw>... | grep <regex> | grepall <regex> | path <name> | cat <name> | oc | oc-add <name> | issue <name> \"제목\" [본문] | roots"
     ;;
 esac
