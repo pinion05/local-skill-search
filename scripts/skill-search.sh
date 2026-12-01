@@ -47,7 +47,8 @@ collect_tsv() {
       # 접힘 설명 정리: 공백 합치기, 앞뒤 따옴표 제거
       gsub(/[ \t]+/, " ", desc); sub(/^ /, "", desc); sub(/ $/, "", desc)
       gsub(/^"/, "", desc); gsub(/"$/, "", desc)
-      if (length(desc) > 220) desc = substr(desc, 1, 220) "…"
+      # 설명은 자르지 않는다 — 자르면 검색이 뒤쪽 키워드(예: "swarm", "스웜")를 놓친다.
+      # 표시 폭 제한은 소비 쪽(short 함수)에서 한다.
       printf "%s\t%s\t%s\t%s\n", status, name, prevfile, desc
     }
     function basename(p,   a, n) { n = split(p, a, "/"); return a[n-1] }
@@ -76,7 +77,7 @@ collect_tsv() {
   ' "${files[@]}"
 }
 
-# 설명을 지정 폭으로 자르기
+# 설명을 지정 폭으로 자르기 (bash ${#s}/${s:0:w} 는 로케일 기준 **문자** 단위 — 한글 안전)
 short() { local s="$1" w="${2:-110}"; [ "${#s}" -gt "$w" ] && s="${s:0:$w}…"; printf '%s' "$s"; }
 
 # ── 모드 ─────────────────────────────────────────────────────────────────
