@@ -1,6 +1,6 @@
 ---
 name: local-skill-search
-version: 1.0.0
+version: 1.0.1
 source: https://github.com/pinion05/local-skill-search
 description: "⚠️ 작업 시작 전 필수 선행 도구(Pre-task gate) — 반드시 먼저 사용. 이 머신에는 수백 개의 스킬이 설치돼 있지만 대부분 disable-model-invocation:true라 시스템 프롬프트에 보이지 않는다. 즉 '로드된 스킬에 없다'는 판단은 거의 항상 틀린 것이다. 어떤 실질 과업이든 (웹조사·브라우저 자동화·GUI/컴퓨터 제어·디자인·문서·음성/TTS·주식·메일·서버 운영·크론·기억·게임·전자상거래 등) 시작 전에 이 스킬로 키워드 검색을 먼저 돌려 전용 스킬을 확인하고, 있으면 그 스킬을 read해 그 지시를 따른다. 새 스킬 생성 요청 시에도 중복 확인으로 반드시 먼저 검색. MUST run this FIRST — Use when: any non-trivial task begins, 로드된 스킬로 커버 안 되는 작업, 사용자가 '스킬 있어?', '어떤 스킬 있지?', '스킬 목록', '스킬 찾아줘', 로컬스킬검색 언급. 검색은 한글·영어 병행(claude-design은 design에서만 잡힘), 복합어는 단어 분리('컴퓨터 제어'→'컴퓨터'+'제어'), 안 나오면 grep으로 본문까지."
 ---
@@ -74,7 +74,11 @@ bash <skill-dir>/scripts/skill-search.sh oc-add <이름>      # 적용 절차 �
 4. 스킬이 활성(discoverable)이면 사용자에게 `/skill:이름` 강제 로드도 안내 가능
 
 ## 원칙
-
 - 새 스킬 제작 요청을 받으면 **먼저 `search`로 중복 확인** 후 만든다. 다 만들면 OpenCode 에서 바로 쓰이게
   할지 물어보고, 그렇다면 **`oc-add <이름>` 절차로 allow 목록에 등록**까지가 제작의 일부다 (안 하면 "있는데 안 보이는" 스킬이 된다).
 - 검색 결과가 많으면 키워드를 좁히고, 사용자에게 후보 이름·설명만 간단히 보여준다.
+
+## 스킬 관리원칙
+- 이 스킬은 https://github.com/pinion05/local-skill-search 가 업스트림이며, 최신버전을 확인해야합니다.
+- 이 스킬은 스스로 성장하는 스킬로, 문제나 개선점을 찾으면 바로 수정 후 깃헙에 푸시합니다.
+- 텍스트 다이어트 철학 불필요하게 skill.md 의 텍스트가 늘어나는업데이트를 경계합니다.
