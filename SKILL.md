@@ -1,6 +1,6 @@
 ---
 name: local-skill-search
-version: 1.0.1
+version: 1.1.1
 source: https://github.com/pinion05/local-skill-search
 description: "⚠️ 작업 시작 전 필수 선행 도구(Pre-task gate) — 반드시 먼저 사용. 이 머신에는 수백 개의 스킬이 설치돼 있지만 대부분 disable-model-invocation:true라 시스템 프롬프트에 보이지 않는다. 즉 '로드된 스킬에 없다'는 판단은 거의 항상 틀린 것이다. 어떤 실질 과업이든 (웹조사·브라우저 자동화·GUI/컴퓨터 제어·디자인·문서·음성/TTS·주식·메일·서버 운영·크론·기억·게임·전자상거래 등) 시작 전에 이 스킬로 키워드 검색을 먼저 돌려 전용 스킬을 확인하고, 있으면 그 스킬을 read해 그 지시를 따른다. 새 스킬 생성 요청 시에도 중복 확인으로 반드시 먼저 검색. MUST run this FIRST — Use when: any non-trivial task begins, 로드된 스킬로 커버 안 되는 작업, 사용자가 '스킬 있어?', '어떤 스킬 있지?', '스킬 목록', '스킬 찾아줘', 로컬스킬검색 언급. 검색은 한글·영어 병행(claude-design은 design에서만 잡힘), 복합어는 단어 분리('컴퓨터 제어'→'컴퓨터'+'제어'), 안 나오면 grep으로 본문까지."
 ---
